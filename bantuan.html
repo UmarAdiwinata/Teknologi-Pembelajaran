@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Petunjuk - MikroDesk 98</title>
+<link rel="icon" href="aset/ikon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="jendela utama">
+  <div class="bar_judul">
+    <span data-ikon="tanya"></span>
+    <h1>Petunjuk - cara main</h1>
+    <span class="tombol_bar" aria-hidden="true">_</span><span class="tombol_bar" aria-hidden="true">&#9633;</span>
+    <a class="tombol_bar" href="index.html" aria-label="Tutup, balik ke Desktop">x</a>
+  </div>
+  <div class="bar_menu">
+    <a class="tombol" href="index.html">&lt; Kembali</a>
+    <a class="tombol tebal" href="peta.html">Mulai main</a>
+  </div>
+  <div class="isi_jendela">
+    <details class="lipat" open>
+      <summary>Alur belajar</summary>
+      <div class="isi_lipat">
+        <ol>
+          <li>Baca <b>Materi</b> dulu (boleh sambil main).</li>
+          <li>Buka <b>Peta Level</b>. Level berikutnya kebuka kalau level sebelumnya beres.</li>
+          <li>Beresin <b>6 level</b>. Tiap level punya beberapa <b>tahap</b> yang kebuka berurutan.</li>
+          <li>Kerjain <b>Kuis Akhir</b> (10 pilihan ganda + 5 isian singkat).</li>
+          <li>Buka <b>Hasil</b>, cetak <b>sertifikat</b> pakai namamu.</li>
+        </ol>
+      </div>
+    </details>
+
+    <details class="lipat" open>
+      <summary>Kontrol</summary>
+      <div class="isi_lipat gulir">
+        <table class="tabel_data">
+          <thead><tr><th>Yang dipakai</th><th>Mouse / jari</th><th>Keyboard</th></tr></thead>
+          <tbody>
+            <tr><td>Tombol &amp; menu</td><td>Klik / ketuk</td><td><kbd>Tab</kbd> pindah, <kbd>Enter</kbd> tekan</td></tr>
+            <tr><td>Seret kartu</td><td>Tahan kartu, seret ke kotak, lepas. <b>Atau:</b> ketuk kartu, terus ketuk kotaknya.</td><td><kbd>Enter</kbd> di kartu, <kbd>Tab</kbd> ke kotak, <kbd>Enter</kbd>. <kbd>Esc</kbd> batal.</td></tr>
+            <tr><td>Pilihan ganda</td><td>Klik jawaban</td><td><kbd>Tab</kbd> ke jawaban, <kbd>Enter</kbd></td></tr>
+            <tr><td>Isian &amp; terminal</td><td>Ketik, klik <b>Periksa</b> / <b>Jalankan</b></td><td>Ketik, <kbd>Enter</kbd>. Di terminal <kbd>&uarr;</kbd> = perintah sebelumnya.</td></tr>
+            <tr><td>Gambar topologi</td><td>Klik router / PC (lampu kedip, paket jalan)</td><td><kbd>Tab</kbd> ke perangkat, <kbd>Enter</kbd></td></tr>
+            <tr><td>Tombol x di judul jendela</td><td colspan="2">Sama kayak tombol Kembali. Tombol <b>Start</b> di taskbar buat pindah halaman.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+
+    <details class="lipat">
+      <summary>Arti ikon</summary>
+      <div class="isi_lipat"><div class="folder_tugas" id="daftar_ikon"></div></div>
+    </details>
+
+    <details class="lipat" open>
+      <summary>Bintang &amp; skor</summary>
+      <div class="isi_lipat">
+        <ul>
+          <li><span data-bintang="3"></span> salah 0-2 kali, tanpa bantuan.</li>
+          <li><span data-bintang="2"></span> salah 3-5 kali, <i>atau</i> 3 bintang dipotong 1 bantuan.</li>
+          <li><span data-bintang="1"></span> salah lebih dari 5. Minimal tetap 1 bintang asal level beres.</li>
+          <li>Tiap buka <b>Bantuan</b> = -1 bintang (minimal 1).</li>
+          <li>Level 4 punya batas waktu. Lewat batas = -1 bintang.</li>
+        </ul>
+        <p><b>Skor level</b> = 100 - 5 x salah - 10 x bantuan (minimal 30). <b>Skor kuis</b> = persen jawaban benar. Maksimal total <b>700</b> poin dan <b>21</b> bintang.</p>
+        <p>Level boleh diulang. Yang disimpan cuma skor dan bintang <b>terbaik</b>.</p>
+      </div>
+    </details>
+
+    <details class="lipat">
+      <summary>Tips</summary>
+      <div class="isi_lipat">
+        <ul>
+          <li>Baca kotak kuning <b>Tugas</b> di tiap tahap.</li>
+          <li>Kalau muncul kotak <b>Error</b>, baca alasannya. Itu bagian paling penting.</li>
+          <li>Ping dari yang paling dekat: gateway sendiri, gateway lain, baru PC lain.</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</main>
+<script src="js/sistem.js"></script>
+<script src="js/bantuan.js"></script>
+</body>
+</html>

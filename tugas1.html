@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Level 1 - Sambung &amp; Masuk</title>
+<link rel="icon" href="aset/ikon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="jendela utama">
+  <div class="bar_judul">
+    <span data-ikon="kabel"></span>
+    <h1>tugas1.exe - Level 1: Sambung &amp; Masuk</h1>
+    <span class="tombol_bar" aria-hidden="true">_</span><span class="tombol_bar" aria-hidden="true">&#9633;</span>
+    <a class="tombol_bar" href="peta.html" aria-label="Tutup, balik ke Peta Level">x</a>
+  </div>
+  <div class="bar_menu">
+    <a class="tombol" href="peta.html">&lt; Kembali</a>
+    <a class="tombol" href="index.html">Desktop</a>
+    <span class="isi_kanan" id="nama_pemain"></span>
+  </div>
+  <div class="isi_jendela">
+    <div id="hud"></div>
+
+    <section class="tahap jendela" data-tahap="1" aria-labelledby="judul_t1">
+      <div class="bar_judul"><h2 id="judul_t1">Tahap 1 - Colok kabel</h2></div>
+      <div class="isi_jendela">
+        <p>Kasusnya: <b>Lab A</b> (PC1, 192.168.11.0/24) dan <b>Lab B</b> (PC2, 192.168.22.0/24) mau disambung lewat satu MikroTik. Internet masuk ke port WAN.</p>
+        <p class="tugasnya"><b>Tugas:</b> seret tiap ujung kabel ke port yang benar. Tabel praktik: <b>ether1 = WAN</b>, <b>ether2 = PC1</b>, <b>ether3 = PC2</b>. Di HP: ketuk kartu, lalu ketuk port.</p>
+        <div class="dua_kolom">
+          <div>
+            <p><b>Ujung kabel</b></p>
+            <div class="baki" id="baki_kabel" aria-label="Ujung kabel"></div>
+            <p style="margin-top:8px"><b>Port belakang router</b></p>
+            <div class="panel_port" id="panel_port"></div>
+            <div class="pesan" id="pesan_t1" role="status" aria-live="polite"></div>
+          </div>
+          <div class="wadah_topo" id="topo_t1"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tahap jendela" data-tahap="2" aria-labelledby="judul_t2">
+      <div class="bar_judul"><h2 id="judul_t2">Tahap 2 - Login Winbox lewat MAC</h2></div>
+      <div class="isi_jendela">
+        <p>Router yang baru di-reset belum punya IP, tapi Winbox tetap bisa nemu lewat tab <b>Neighbors</b> pakai <b>MAC Address</b>.</p>
+        <p class="tugasnya"><b>Tugas:</b> cari routernya (klik <b>Refresh</b> kalau kosong), isi <b>Connect To</b>, isi <b>Login</b>, Password sesuai router baru, lalu <b>Connect</b>.</p>
+        <div class="wb" style="max-width:700px">
+          <div class="bar_judul"><span class="teks_judul">WinBox v3.41 (Addresses)</span></div>
+          <div class="wb_isi">
+            <div class="baris_isian"><label for="lg_ke">Connect To:</label><input type="text" id="lg_ke" class="ketik" autocomplete="off" spellcheck="false"></div>
+            <div class="baris_isian"><label for="lg_user">Login:</label><input type="text" id="lg_user" class="ketik" autocomplete="off" spellcheck="false"></div>
+            <div class="baris_isian"><label for="lg_pass">Password:</label><input type="text" id="lg_pass" class="ketik" autocomplete="off" spellcheck="false" placeholder="(kosong)"></div>
+            <div class="deret_tombol"><button type="button" class="tombol tebal" id="lg_connect">Connect</button></div>
+          </div>
+          <div class="wb_tab" role="tablist" aria-label="Daftar router"><button type="button" role="tab" aria-selected="false" id="tab_managed">Managed</button><button type="button" role="tab" aria-selected="true">Neighbors</button></div>
+          <div class="wb_isi" style="padding-top:0">
+            <div class="wb_alat"><button type="button" class="tombol" id="lg_refresh">Refresh</button><span>Klik MAC Address / IP Address di tabel buat ngisi Connect To.</span></div>
+            <div class="gulir">
+              <table class="tabel_wb" aria-label="Neighbors">
+                <thead><tr><th>MAC Address</th><th>IP Address</th><th>Identity</th><th>Version</th><th>Board</th></tr></thead>
+                <tbody id="lg_tabel"><tr class="baris_kosong"><td colspan="5">Kosong. Tekan Refresh.</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="bar_status_wb" id="lg_status" aria-live="polite">Ready.</div>
+        </div>
+        <div class="pesan" id="pesan_t2" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="tahap jendela" data-tahap="3" aria-labelledby="judul_t3">
+      <div class="bar_judul"><h2 id="judul_t3">Tahap 3 - Reset tanpa konfigurasi bawaan</h2></div>
+      <div class="isi_jendela">
+        <p>MikroTik baru bawa <b>konfigurasi bawaan</b>: port LAN digabung jadi satu <b>bridge</b> dengan IP 192.168.88.1. Kita butuh ether2 dan ether3 jadi dua jaringan terpisah, jadi router di-reset dulu.</p>
+        <p class="tugasnya"><b>Tugas:</b> buka <b>System &gt; Reset Configuration</b>, centang yang tepat, lalu reset.</p>
+        <div class="dua_kolom">
+          <div class="wb">
+            <div class="bar_judul"><span class="teks_judul">admin@D4:CA:6D:3A:1F:20 (MikroTik)</span></div>
+            <nav class="wb_menu" id="menu_t3" style="border-right:0" aria-label="Menu Winbox"></nav>
+          </div>
+          <div>
+            <div class="wb dialog_wb" id="dlg_reset" hidden>
+              <div class="bar_judul"><span class="teks_judul">Reset Configuration</span></div>
+              <div class="wb_isi">
+                <label class="centang"><input type="checkbox" id="rs_keep"> Keep User Configuration</label>
+                <label class="centang"><input type="checkbox" id="rs_caps"> CAPS Mode</label>
+                <label class="centang"><input type="checkbox" id="rs_nodef"> No Default Configuration</label>
+                <label class="centang"><input type="checkbox" id="rs_nobak"> Do Not Backup</label>
+                <div class="deret_tombol"><button type="button" class="tombol tebal" id="rs_jalan">Reset Configuration</button></div>
+              </div>
+            </div>
+            <p id="ket_menu" class="tenggelam" style="padding:6px;min-height:50px">Klik menu di jendela Winbox.</p>
+          </div>
+        </div>
+        <div class="pesan" id="pesan_t3" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="tahap jendela" data-tahap="4" aria-labelledby="judul_t4">
+      <div class="bar_judul"><h2 id="judul_t4">Tahap 4 - Kuis kilat</h2></div>
+      <div class="isi_jendela">
+        <p class="tugasnya"><b>Tugas:</b> jawab 4 soal. Pilihan salah dicoret dan dihitung salah, terus boleh coba lagi.</p>
+        <div id="pg_t4"></div>
+      </div>
+    </section>
+    <p class="info_kunci" id="tahap_sisa" hidden></p>
+  </div>
+</main>
+<script src="js/sistem.js"></script>
+<script src="js/tugas1.js"></script>
+</body>
+</html>

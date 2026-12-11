@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Level 4 - Buru Menu Winbox</title>
+<link rel="icon" href="aset/ikon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="jendela utama">
+  <div class="bar_judul">
+    <span data-ikon="jendela"></span>
+    <h1>tugas4.exe - Level 4: Buru Menu Winbox</h1>
+    <span class="tombol_bar" aria-hidden="true">_</span><span class="tombol_bar" aria-hidden="true">&#9633;</span>
+    <a class="tombol_bar" href="peta.html" aria-label="Tutup, balik ke Peta Level">x</a>
+  </div>
+  <div class="bar_menu">
+    <a class="tombol" href="peta.html">&lt; Kembali</a>
+    <a class="tombol" href="index.html">Desktop</a>
+    <span class="isi_kanan" id="nama_pemain"></span>
+  </div>
+  <div class="isi_jendela">
+    <div id="hud"></div>
+
+    <section class="tahap jendela" data-tahap="1" aria-labelledby="judul_t1">
+      <div class="bar_judul"><h2 id="judul_t1">Buru 10 menu - teliti dan cepat</h2></div>
+      <div class="isi_jendela">
+        <div class="tugasnya">
+          <div class="kasus"><span class="no" id="no-kasus">1/10</span><span class="teks" id="teks-kasus" aria-live="polite">…</span><span class="kombo" id="kombo" aria-live="polite"></span></div>
+          <div class="progres_buru" aria-hidden="true"><span id="bar-buru"></span></div>
+        </div>
+        <p>Baca kasusnya, lalu klik menu Winbox yang kamu buka untuk menyelesaikannya. Menu bertanda &gt; punya submenu. Salah klik menambah hitungan salah; batas waktu 3 menit 30 detik.</p>
+        <div class="wb">
+          <div class="bar_judul"><span class="teks_judul">admin@192.168.11.1 (Lab-TKJ) - WinBox (64bit) v7.16.2 on RB951Ui-2HnD</span><span class="tombol_bar" aria-hidden="true">x</span></div>
+          <div class="wb_kerja">
+            <nav class="wb_menu" id="wb-menu" aria-label="Menu Winbox"></nav>
+            <div class="wb_area" id="wb-area"><p class="redup">Area jendela Winbox</p></div>
+          </div>
+        </div>
+        <div class="pesan" id="pesan_t1" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="tahap jendela" data-tahap="2" aria-labelledby="judul_t2">
+      <div class="bar_judul"><h2 id="judul_t2">Bonus kilat - Satu menu, satu fungsi</h2></div>
+      <div class="isi_jendela">
+        <p class="tugasnya"><b>Tugas:</b> jawab dua soal tentang menu yang baru kamu buru.</p>
+        <div id="pg-l4"></div>
+      </div>
+    </section>
+    <p class="info_kunci" id="tahap_sisa" hidden></p>
+  </div>
+</main>
+<script src="js/sistem.js"></script>
+<script src="js/tugas4.js"></script>
+</body>
+</html>

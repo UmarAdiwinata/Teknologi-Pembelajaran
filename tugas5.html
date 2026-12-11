@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Level 5 - Terminal RouterOS</title>
+<link rel="icon" href="aset/ikon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="jendela utama">
+  <div class="bar_judul">
+    <span data-ikon="terminal"></span>
+    <h1>tugas5.exe - Level 5: Terminal RouterOS</h1>
+    <span class="tombol_bar" aria-hidden="true">_</span><span class="tombol_bar" aria-hidden="true">&#9633;</span>
+    <a class="tombol_bar" href="peta.html" aria-label="Tutup, balik ke Peta Level">x</a>
+  </div>
+  <div class="bar_menu">
+    <a class="tombol" href="peta.html">&lt; Kembali</a>
+    <a class="tombol" href="index.html">Desktop</a>
+    <span class="isi_kanan" id="nama_pemain"></span>
+  </div>
+  <div class="isi_jendela">
+    <div id="hud"></div>
+    <p>Semua yang kamu klik di Winbox bisa juga diketik di <b>New Terminal</b>. Format umum RouterOS v7: <span class="ketik">/menu submenu perintah nama=nilai</span>, misalnya <span class="ketik">/ip address print</span>. Ketik <span class="ketik">help</span> untuk daftar perintah yang dikenali simulasi ini.</p>
+    <div class="tata_l5">
+      <div class="kolom_terminal">
+        <div class="wb">
+          <div class="bar_judul"><span class="teks_judul">Terminal &lt;1&gt;</span><span class="tombol_bar" aria-hidden="true">x</span></div>
+          <div class="layar_terminal" id="layar" role="log" aria-label="Keluaran terminal"></div>
+        </div>
+        <form id="form-perintah" class="baris_perintah" autocomplete="off">
+          <label for="perintah" class="prompt_label">[admin@MikroTik] &gt;</label>
+          <input type="text" id="perintah" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="ketik perintah, Enter untuk menjalankan">
+          <button type="submit" class="tombol tebal" id="tbl_jalan">Jalankan</button>
+        </form>
+        <div class="pesan" id="pesan_l5" role="status" aria-live="polite"></div>
+      </div>
+      <div class="kolom_tugas">
+        <section class="tahap jendela" data-tahap="1" aria-labelledby="judul_t1">
+          <div class="bar_judul"><h2 id="judul_t1">Tahap 1 - Fase 1: IP &amp; ping</h2></div>
+          <div class="isi_jendela"><ol class="daftar_cek" id="tugas-1"></ol></div>
+        </section>
+        <section class="tahap jendela" data-tahap="2" aria-labelledby="judul_t2">
+          <div class="bar_judul"><h2 id="judul_t2">Tahap 2 - Fase 2: internet</h2></div>
+          <div class="isi_jendela"><ol class="daftar_cek" id="tugas-2"></ol></div>
+        </section>
+        <section class="tahap jendela" data-tahap="3" aria-labelledby="judul_t3">
+          <div class="bar_judul"><h2 id="judul_t3">Tahap 3 - Firewall</h2></div>
+          <div class="isi_jendela"><ol class="daftar_cek" id="tugas-3"></ol></div>
+        </section>
+        <p class="info_kunci" id="tahap_sisa" hidden></p>
+        <p class="contoh">Tips: tekan <kbd>↑</kbd> untuk memanggil perintah sebelumnya. Huruf besar/kecil dan urutan <span class="ketik">nama=nilai</span> bebas.</p>
+      </div>
+    </div>
+  </div>
+</main>
+<script src="js/sistem.js"></script>
+<script src="js/tugas5.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pengaturan - MikroDesk 98</title>
+<link rel="icon" href="aset/ikon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="jendela kecil">
+  <div class="bar_judul">
+    <span data-ikon="gir"></span>
+    <h1>Pengaturan</h1>
+    <a class="tombol_bar" href="index.html" aria-label="Tutup, balik ke Desktop">x</a>
+  </div>
+  <div class="bar_menu">
+    <a class="tombol" href="index.html">&lt; Kembali</a>
+  </div>
+  <div class="isi_jendela">
+    <div class="kelompok"><span class="legenda">Suara &amp; tampilan</span>
+      <label class="centang"><input type="checkbox" id="opsi_suara"> Efek suara nyala</label>
+      <label class="centang"><input type="checkbox" id="opsi_gerak"> Kurangi animasi (paket &amp; lampu diem)</label>
+      <div class="deret_tombol"><button type="button" class="tombol" id="tbl_tes_suara">Tes suara</button></div>
+    </div>
+    <div class="kelompok"><span class="legenda">Pemain</span>
+      <div class="baris_isian">
+        <label for="opsi_nama">Nama di sertifikat:</label>
+        <input type="text" id="opsi_nama" maxlength="40" autocomplete="name">
+      </div>
+      <div class="deret_tombol"><button type="button" class="tombol" id="tbl_simpan_nama">Simpan nama</button></div>
+    </div>
+    <div class="kelompok"><span class="legenda">Progres</span>
+      <p id="ringkas_progres"></p>
+      <button type="button" class="tombol" id="tbl_reset">Reset progres...</button>
+    </div>
+    <div class="pesan" id="pesan_opsi" role="status" aria-live="polite"></div>
+    <div class="deret_tombol kanan">
+      <a class="tombol tebal" href="index.html" style="min-width:80px">OK</a>
+    </div>
+  </div>
+</main>
+<script src="js/sistem.js"></script>
+<script src="js/opsi.js"></script>
+</body>
+</html>

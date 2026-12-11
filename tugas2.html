@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Level 2 - IP, Gateway &amp; Ping</title>
+<link rel="icon" href="aset/ikon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="jendela utama">
+  <div class="bar_judul">
+    <span data-ikon="router"></span>
+    <h1>tugas2.exe - Level 2: IP, Gateway &amp; Ping</h1>
+    <span class="tombol_bar" aria-hidden="true">_</span><span class="tombol_bar" aria-hidden="true">&#9633;</span>
+    <a class="tombol_bar" href="peta.html" aria-label="Tutup, balik ke Peta Level">x</a>
+  </div>
+  <div class="bar_menu">
+    <a class="tombol" href="peta.html">&lt; Kembali</a>
+    <a class="tombol" href="index.html">Desktop</a>
+    <span class="isi_kanan" id="nama_pemain"></span>
+  </div>
+  <div class="isi_jendela">
+    <div id="hud"></div>
+    <div class="dua_kolom">
+      <div class="wadah_topo" id="topo-l2"></div>
+      <div class="tenggelam" style="padding:6px">
+        <b>Tabel IP praktik (+ Lab C dari pengayaan)</b>
+        <div class="gulir"><table class="tabel_data">
+          <thead><tr><th>Perangkat</th><th>IP / prefix</th><th>Gateway</th></tr></thead>
+          <tbody>
+            <tr><td>ether2 (Lab A)</td><td class="ketik">192.168.11.1/24</td><td>-</td></tr>
+            <tr><td>ether3 (Lab B)</td><td class="ketik">192.168.22.1/24</td><td>-</td></tr>
+            <tr><td>ether4 (Lab C)</td><td class="ketik">192.168.33.1/24</td><td>-</td></tr>
+            <tr><td>PC1</td><td class="ketik">192.168.11.2/24</td><td class="ketik">192.168.11.1</td></tr>
+            <tr><td>PC2</td><td class="ketik">192.168.22.2/24</td><td class="ketik">192.168.22.1</td></tr>
+            <tr><td>PC3</td><td class="ketik">192.168.33.2/24</td><td class="ketik">192.168.33.1</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <section class="tahap jendela" data-tahap="1" aria-labelledby="judul_t1">
+      <div class="bar_judul"><h2 id="judul_t1">Tahap 1 - IP di interface router</h2></div>
+      <div class="isi_jendela">
+        <p>Di Winbox: <b>IP &gt; Addresses</b>, klik <b>+</b>. Tulis alamat lengkap sama prefix-nya, misal <span class="ketik">192.168.11.1/24</span>. Network keisi sendiri.</p>
+        <p class="tugasnya"><b>Tugas:</b> kasih IP ke <b>ether2</b>, <b>ether3</b>, dan <b>ether4</b> sesuai tabel. IP ini nanti jadi gateway tiap PC.</p>
+        <div class="wb" style="max-width:640px">
+          <div class="bar_judul"><span class="teks_judul">Address List</span><span class="tombol_bar" aria-hidden="true">x</span></div>
+          <div class="wb_alat"><button type="button" class="tombol" id="ad-tambah" aria-label="Tambah alamat">+</button></div>
+          <div class="gulir"><table class="tabel_wb" aria-label="Address List">
+            <thead><tr><th>Address</th><th>Network</th><th>Interface</th><th><span class="sr_saja">Kosong</span></th></tr></thead>
+            <tbody id="ad-daftar"></tbody>
+          </table></div>
+          <div class="bar_status_wb" id="ad-jumlah">0 items</div>
+        </div>
+        <div class="wb dialog_wb" id="ad-form" hidden style="margin-top:10px">
+          <div class="bar_judul"><span class="teks_judul">New Address</span></div>
+          <div class="wb_isi">
+            <div class="baris_isian"><label for="ad-alamat">Address:</label><input type="text" id="ad-alamat" class="ketik" autocomplete="off" spellcheck="false" placeholder="contoh 10.0.0.1/24"></div>
+            <div class="baris_isian"><label for="ad-network">Network:</label><input type="text" id="ad-network" class="ketik" readonly tabindex="-1"></div>
+            <div class="baris_isian"><label for="ad-iface">Interface:</label>
+              <select id="ad-iface"><option>ether1</option><option>ether2</option><option>ether3</option><option>ether4</option><option>ether5</option></select></div>
+            <div class="deret_tombol"><button type="button" class="tombol tebal" id="ad-ok">OK</button><button type="button" class="tombol" id="ad-batal">Cancel</button></div>
+          </div>
+        </div>
+        <div class="pesan" id="pesan_t1" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="tahap jendela" data-tahap="2" aria-labelledby="judul_t2">
+      <div class="bar_judul"><h2 id="judul_t2">Tahap 2 - IP di PC1, PC2, PC3</h2></div>
+      <div class="isi_jendela">
+        <p>Di Windows: <b>Network Connections &gt; Ethernet &gt; Properties &gt; Internet Protocol Version 4 (TCP/IPv4)</b>, pilih <i>Use the following IP address</i>.</p>
+        <p class="tugasnya"><b>Tugas:</b> isi IP, subnet mask, dan default gateway tiga PC, tekan <b>OK</b> di tiap PC. Hasilnya dicek pakai <span class="ketik">ipconfig</span>.</p>
+        <div class="tab_pc" role="tablist" aria-label="Pilih PC">
+          <button type="button" class="tombol" role="tab" aria-selected="true" data-pc="pc1" id="tab-pc1">PC1</button>
+          <button type="button" class="tombol" role="tab" aria-selected="false" data-pc="pc2" id="tab-pc2">PC2</button>
+          <button type="button" class="tombol" role="tab" aria-selected="false" data-pc="pc3" id="tab-pc3">PC3</button>
+        </div>
+        <div id="wadah-pc"></div>
+        <div class="pesan" id="pesan_t2" role="status" aria-live="polite"></div>
+        <p style="margin:10px 0 4px"><b>Command Prompt</b></p>
+        <div class="layar_cmd" id="cmd-ipconfig" aria-live="polite">C:\Users\Siswa&gt; _</div>
+      </div>
+    </section>
+
+    <section class="tahap jendela" data-tahap="3" aria-labelledby="judul_t3">
+      <div class="bar_judul"><h2 id="judul_t3">Tahap 3 - Ping bertahap</h2></div>
+      <div class="isi_jendela">
+        <p>Uji dari yang paling dekat: gateway sendiri, gateway jaringan lain, baru PC di jaringan lain. Klik PC di topologi buat milih pengirim, atau pakai pilihan di bawah.</p>
+        <ol class="daftar_cek" id="daftar-ping"></ol>
+        <div class="pilih_ping">
+          <label for="ping-dari">Dari<select id="ping-dari"><option value="pc1">PC1</option><option value="pc2">PC2</option><option value="pc3">PC3</option></select></label>
+          <label for="ping-ke">Ping ke<select id="ping-ke"></select></label>
+          <button type="button" class="tombol tebal" id="tbl_ping">Ping</button>
+        </div>
+        <div class="layar_cmd" id="cmd-ping" style="margin-top:8px" aria-live="polite">C:\Users\Siswa&gt; _</div>
+        <div class="pesan" id="pesan_t3" role="status" aria-live="polite"></div>
+        <div id="diagnosa" hidden class="kelompok"><span class="legenda">Diagnosis</span><div id="pg-diagnosa"></div></div>
+        <div id="fw-panel" class="kelompok" hidden><span class="legenda">Windows Firewall: izinkan ping masuk (netsh)</span>
+          <p>Di lab dijalankan lewat Command Prompt (Run as administrator):<br><code>netsh advfirewall firewall add rule name="Izinkan ping" protocol=icmpv4:8,any dir=in action=allow</code></p>
+          <div class="deret_tombol">
+            <button type="button" class="tombol" id="fw-pc1" data-pc="pc1">Jalankan netsh di PC1</button>
+            <button type="button" class="tombol" id="fw-pc2" data-pc="pc2">Jalankan netsh di PC2</button>
+            <button type="button" class="tombol" id="fw-pc3" data-pc="pc3">Jalankan netsh di PC3</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tahap jendela" data-tahap="4" aria-labelledby="judul_t4">
+      <div class="bar_judul"><h2 id="judul_t4">Tahap 4 - Isian singkat</h2></div>
+      <div class="isi_jendela">
+        <p class="tugasnya"><b>Tugas:</b> ketik jawaban singkat, tekan <b>Periksa</b> atau Enter. Huruf besar/kecil dan spasi nggak ngaruh.</p>
+        <div id="isian-l2"></div>
+      </div>
+    </section>
+    <p class="info_kunci" id="tahap_sisa" hidden></p>
+  </div>
+</main>
+<script src="js/sistem.js"></script>
+<script src="js/tugas2.js"></script>
+</body>
+</html>

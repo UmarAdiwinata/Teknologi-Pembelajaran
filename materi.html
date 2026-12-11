@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Materi - MikroDesk 98</title>
+<link rel="icon" href="aset/ikon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="jendela utama">
+  <div class="bar_judul">
+    <span data-ikon="buku"></span>
+    <h1>materi.hlp - MikroTik &amp; Winbox</h1>
+    <span class="tombol_bar" aria-hidden="true">_</span><span class="tombol_bar" aria-hidden="true">&#9633;</span>
+    <a class="tombol_bar" href="index.html" aria-label="Tutup, balik ke Desktop">x</a>
+  </div>
+  <div class="bar_menu">
+    <a class="tombol" href="index.html">&lt; Kembali</a>
+    <a class="tombol tebal" href="peta.html">Mulai main</a>
+    <span class="isi_kanan" id="nama_pemain"></span>
+  </div>
+  <div class="isi_jendela">
+    <div class="tab_bar" role="tablist" aria-label="Bagian materi">
+      <button type="button" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true">1. Kenalan</button>
+      <button type="button" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1">2. Topologi &amp; Gateway</button>
+      <button type="button" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1">3. Winbox</button>
+      <button type="button" role="tab" id="tab-4" aria-controls="panel-4" aria-selected="false" tabindex="-1">4. Internet &amp; NAT</button>
+      <button type="button" role="tab" id="tab-5" aria-controls="panel-5" aria-selected="false" tabindex="-1">5. Firewall</button>
+      <button type="button" role="tab" id="tab-6" aria-controls="panel-6" aria-selected="false" tabindex="-1">6. Troubleshooting</button>
+      <button type="button" role="tab" id="tab-7" aria-controls="panel-7" aria-selected="false" tabindex="-1">7. Perintah Terminal</button>
+    </div>
+    <section class="tab_isi" role="tabpanel" id="panel-1" aria-labelledby="tab-1">
+      <h2>Router dan MikroTik</h2>
+      <p><b>Router</b> menghubungkan jaringan yang berbeda dan menentukan jalur paket. <b>MikroTik</b> adalah perusahaan asal Latvia yang membuat router; produknya banyak dipakai di sekolah, kantor, warnet, dan RT/RW net karena terjangkau dan fiturnya lengkap.</p>
+      <p><b>Klik setiap kartu</b> untuk membalik dan membaca penjelasannya.</p>
+      <div class="kartu_balik" id="kartu-istilah"></div>
+    </section>
+    <section class="tab_isi" role="tabpanel" id="panel-2" aria-labelledby="tab-2" hidden>
+      <h2>Topologi praktik dan peran gateway</h2>
+      <p>Klik perangkat pada gambar untuk melihat perannya. Tekan <b>Kirim ping PC1 → PC2</b> untuk melihat perjalanan paket langkah demi langkah.</p>
+      <div class="dua_kolom">
+        <div class="wadah_topo" id="topo-materi"></div>
+        <div>
+          <div class="tenggelam" style="padding:6px;min-height:60px" id="info-perangkat" aria-live="polite">Klik router, PC, atau awan internet.</div>
+          <div class="deret_tombol"><button type="button" class="tombol tebal" id="tbl_kirim">Kirim ping PC1 → PC2</button></div>
+          <ol class="langkah_paket" id="langkah-paket"></ol>
+        </div>
+      </div>
+      <div class="gulir" style="margin-top:10px"><table class="tabel_data">
+        <thead><tr><th>Perangkat/Interface</th><th>Fungsi</th><th>IP Address</th><th>Gateway</th></tr></thead>
+        <tbody>
+          <tr><td>MikroTik ether1</td><td>WAN/internet</td><td>DHCP Client dari jaringan internet</td><td>—</td></tr>
+          <tr><td>MikroTik ether2</td><td>LAN PC1 (gateway PC1)</td><td class="ketik">192.168.11.1/24</td><td>—</td></tr>
+          <tr><td>MikroTik ether3</td><td>LAN PC2 (gateway PC2)</td><td class="ketik">192.168.22.1/24</td><td>—</td></tr>
+          <tr><td>PC1</td><td>Host jaringan 1</td><td class="ketik">192.168.11.2/24</td><td class="ketik">192.168.11.1</td></tr>
+          <tr><td>PC2</td><td>Host jaringan 2</td><td class="ketik">192.168.22.2/24</td><td class="ketik">192.168.22.1</td></tr>
+        </tbody>
+      </table></div>
+      <p style="margin-top:10px"><b>Ingat:</b> IP pada router ditulis lengkap dengan prefix (192.168.11.1<b>/24</b>). Tanpa prefix, RouterOS menganggapnya <b>/32</b> sehingga PC tidak satu jaringan dengan gatewaynya. Router langsung mengenal jaringan yang terpasang di interfacenya (<b>connected route</b>), jadi tidak perlu static route untuk dua jaringan ini.</p>
+    </section>
+    <section class="tab_isi" role="tabpanel" id="panel-3" aria-labelledby="tab-3" hidden>
+      <h2>Winbox</h2>
+      <p>Winbox adalah aplikasi resmi MikroTik untuk mengatur router melalui tampilan grafis. Ringan, tidak perlu diinstal, bisa menemukan router otomatis, dan bisa masuk ke router yang <b>belum punya IP</b> memakai <b>MAC Address</b>.</p>
+      <details class="lipat" open><summary>Cara masuk ke router</summary><div class="isi_lipat"><ol>
+        <li>Pasang kabel PC1 ke ether2, buka Winbox di PC1.</li>
+        <li>Buka tab <b>Neighbors</b>, tekan <b>Refresh</b> bila kosong.</li>
+        <li>Klik <b>MAC Address</b> router (IP-nya masih 0.0.0.0).</li>
+        <li>Login <span class="ketik">admin</span>, password kosong (kecuali sudah diatur guru), lalu <b>Connect</b>.</li>
+        <li>Untuk praktik, reset dulu: <b>System → Reset Configuration</b>, centang <b>No Default Configuration</b>.</li>
+      </ol></div></details>
+      <details class="lipat"><summary>Tab Neighbors</summary><div class="isi_lipat">Menampilkan router MikroTik yang terdeteksi beserta MAC Address, IP, identity, versi RouterOS, dan jenis board.</div></details>
+      <details class="lipat"><summary>Menu Interfaces</summary><div class="isi_lipat">Daftar port fisik (ether1–ether5) dan statusnya. Tanda <b>R</b> (running) berarti kabel tersambung dan port aktif.</div></details>
+      <details class="lipat"><summary>Menu IP → Addresses</summary><div class="isi_lipat">Menambahkan IP pada interface. Klik <b>+</b>, isi Address dengan prefix, pilih Interface, OK. Kolom Network terisi otomatis.</div></details>
+      <details class="lipat"><summary>Menu IP → DHCP Client, DNS, Firewall</summary><div class="isi_lipat">Mengatur koneksi internet (DHCP Client di ether1), DNS (Servers dan Allow Remote Requests), NAT, dan aturan firewall (Filter Rules).</div></details>
+      <details class="lipat"><summary>New Terminal</summary><div class="isi_lipat">Menjalankan perintah RouterOS langsung dari router, misalnya <span class="ketik">/ping 192.168.22.2</span> atau <span class="ketik">/ip address print</span>.</div></details>
+      <details class="lipat"><summary>Mengapa harus No Default Configuration?</summary><div class="isi_lipat">Konfigurasi bawaan menggabungkan port LAN (ether2–ether5) dalam satu <b>bridge</b> dengan IP 192.168.88.1. Kita butuh ether2 dan ether3 sebagai dua jaringan terpisah, jadi konfigurasi bawaan dihapus.</div></details>
+    </section>
+    <section class="tab_isi" role="tabpanel" id="panel-4" aria-labelledby="tab-4" hidden>
+      <h2>Menghubungkan router ke internet (Fase 2)</h2>
+      <div class="kartu_balik" id="kartu-internet"></div>
+      <h3 style="margin-top:16px">Simulasi NAT masquerade</h3>
+      <p>IP 192.168.x.x adalah <b>IP privat</b> yang tidak dikenal di internet. Tekan <b>Langkah berikutnya</b> dan perhatikan alamat yang berubah.</p>
+      <div class="alur_nat" id="alur-nat" aria-hidden="true"><span>PC1</span>→<span>Router (ether1)</span>→<span>Internet 8.8.8.8</span>→<span>Router</span>→<span>PC1</span></div>
+      <div class="kepala_paket" id="header-paket"><div id="hp-src"></div><div id="hp-dst"></div></div>
+      <p id="ket-nat" class="tenggelam" style="padding:6px" aria-live="polite"></p>
+      <div class="deret_tombol"><button type="button" class="tombol tebal" id="tbl_nat">Langkah berikutnya</button><button type="button" class="tombol" id="tbl_nat_ulang">Ulang</button></div>
+      <p style="margin-top:10px">Bila ping 8.8.8.8 berhasil tetapi ping google.com gagal, yang perlu diperiksa adalah <b>DNS</b>. Tanpa internet di ether1, DHCP Client tetap <b>searching</b>; hal itu wajar dan tidak memengaruhi Fase 1.</p>
+    </section>
+    <section class="tab_isi" role="tabpanel" id="panel-5" aria-labelledby="tab-5" hidden>
+      <h2>Firewall filter</h2>
+      <p>Firewall adalah penjaga lalu lintas pada router. Aturannya menentukan data yang diizinkan (<b>accept</b>) dan diblokir (<b>drop</b>). Aturan dibaca <b>dari atas ke bawah</b>, dan aturan pertama yang cocok yang dijalankan.</p>
+      <h3>Chain forward atau input? Klik contoh paketnya.</h3>
+      <div class="uji_grid">
+        <button type="button" class="tombol" data-chain="forward">Ping dari PC1 ke PC2</button>
+        <button type="button" class="tombol" data-chain="input">Winbox dari PC1 ke router</button>
+        <button type="button" class="tombol" data-chain="input2">Ping dari PC1 ke 192.168.11.1</button>
+        <button type="button" class="tombol" data-chain="forward2">PC1 membuka google.com</button>
+      </div>
+      <p class="tenggelam" id="ket-chain" aria-live="polite" style="margin-top:8px;padding:6px">Pilih salah satu paket.</p>
+      <h3>Contoh aturan blokir ping PC1 → PC2</h3>
+      <div class="gulir"><table class="tabel_data"><thead><tr><th>Tab</th><th>Kolom</th><th>Isi</th></tr></thead><tbody>
+        <tr><td>General</td><td>Chain</td><td class="ketik">forward</td></tr>
+        <tr><td>General</td><td>Src. Address</td><td class="ketik">192.168.11.0/24</td></tr>
+        <tr><td>General</td><td>Dst. Address</td><td class="ketik">192.168.22.0/24</td></tr>
+        <tr><td>General</td><td>Protocol</td><td class="ketik">icmp</td></tr>
+        <tr><td>Action</td><td>Action</td><td class="ketik">drop</td></tr>
+      </tbody></table></div>
+      <p style="margin-top:8px">Saat aturan aktif, ping PC1 → PC2 gagal. Ping PC2 → PC1 juga gagal karena <b>balasan</b> PC1 (dari 192.168.11.0/24 ke 192.168.22.0/24) ikut terblokir. Setelah aturan di-<b>Disable</b>, ping kembali berhasil.</p>
+    </section>
+    <section class="tab_isi" role="tabpanel" id="panel-6" aria-labelledby="tab-6" hidden>
+      <h2>Troubleshooting: gejala → penyebab → solusi</h2>
+      <p>Periksa berurutan: <b>koneksi fisik → interface → IP address → gateway → DNS/NAT → firewall</b>. Buka setiap gejala.</p>
+      <div id="akordion-ts"></div>
+    </section>
+    <section class="tab_isi" role="tabpanel" id="panel-7" aria-labelledby="tab-7" hidden>
+      <h2>Perintah New Terminal (RouterOS v7)</h2>
+      <p>Semua langkah Winbox bisa diketik di terminal. Kamu akan berlatih mengetiknya di <b>Level 5</b>.</p>
+<pre class="kode"><span class="k"># Fase 1</span>
+/ip address add address=192.168.11.1/24 interface=ether2
+/ip address add address=192.168.22.1/24 interface=ether3
+/ip address print
+/ping 192.168.22.2
+<span class="k"># Fase 2 (pengayaan)</span>
+/ip dhcp-client add interface=ether1 add-default-route=yes
+/ip dns set servers=8.8.8.8 allow-remote-requests=yes
+/ip firewall nat add chain=srcnat out-interface=ether1 action=masquerade
+/ip firewall filter add chain=forward src-address=192.168.11.0/24 \
+    dst-address=192.168.22.0/24 protocol=icmp action=drop
+/ip firewall filter print
+<span class="k"># Reset tanpa konfigurasi bawaan</span>
+/system reset-configuration no-defaults=yes</pre>
+      <p>Di PC Windows, ping diizinkan masuk dengan Command Prompt (Run as administrator):</p>
+<pre class="kode">netsh advfirewall firewall add rule name="Izinkan ping" protocol=icmpv4:8,any dir=in action=allow</pre>
+    </section>
+  </div>
+</main>
+<script src="js/sistem.js"></script>
+<script src="js/materi.js"></script>
+</body>
+</html>

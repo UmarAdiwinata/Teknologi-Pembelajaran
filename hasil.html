@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hasil &amp; Sertifikat - MikroDesk 98</title>
+<link rel="icon" href="aset/ikon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="jendela utama">
+  <div class="bar_judul">
+    <span data-ikon="piala"></span>
+    <h1>Hasil Belajar &amp; Sertifikat</h1>
+    <span class="tombol_bar" aria-hidden="true">_</span><span class="tombol_bar" aria-hidden="true">&#9633;</span>
+    <a class="tombol_bar" href="peta.html" aria-label="Tutup, balik ke Peta Level">x</a>
+  </div>
+  <div class="bar_menu">
+    <a class="tombol" href="peta.html">&lt; Kembali</a>
+    <a class="tombol" href="index.html">Desktop</a>
+    <span class="isi_kanan" id="nama_pemain"></span>
+  </div>
+  <div class="isi_jendela">
+    <div class="ringkas" id="ringkas"></div>
+    <div class="gulir">
+      <table class="tabel_data" id="tabel_hasil">
+        <thead><tr><th>Bagian</th><th>Jenis</th><th>Bintang</th><th>Skor</th><th>Salah</th><th>Bantuan</th><th>Waktu</th></tr></thead>
+        <tbody id="isi-tabel"></tbody>
+      </table>
+    </div>
+    <div id="wadah-sertifikat"></div>
+  </div>
+</main>
+<script src="js/sistem.js"></script>
+<script src="js/hasil.js"></script>
+</body>
+</html>

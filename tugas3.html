@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Level 3 - Gerbang Internet &amp; Firewall</title>
+<link rel="icon" href="aset/ikon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="jendela utama">
+  <div class="bar_judul">
+    <span data-ikon="globe"></span>
+    <h1>tugas3.exe - Level 3: Gerbang Internet &amp; Firewall</h1>
+    <span class="tombol_bar" aria-hidden="true">_</span><span class="tombol_bar" aria-hidden="true">&#9633;</span>
+    <a class="tombol_bar" href="peta.html" aria-label="Tutup, balik ke Peta Level">x</a>
+  </div>
+  <div class="bar_menu">
+    <a class="tombol" href="peta.html">&lt; Kembali</a>
+    <a class="tombol" href="index.html">Desktop</a>
+    <span class="isi_kanan" id="nama_pemain"></span>
+  </div>
+  <div class="isi_jendela">
+    <div id="hud"></div>
+    <p>Konfigurasi Level 2 tetap dipakai (ether2 192.168.11.1/24, ether3 192.168.22.1/24, PC1 dan PC2 sudah bisa saling ping). PC1 memakai router <span class="ketik">192.168.11.1</span> sebagai DNS server. Sekarang ether1 kita sambungkan ke internet.</p>
+    <div class="wadah_topo" id="topo-l3" style="max-width:640px;margin:0 auto"></div>
+    <section class="tahap jendela" data-tahap="1" aria-labelledby="judul_t1">
+      <div class="bar_judul"><h2 id="judul_t1">Tahap 1 - DHCP Client di ether1</h2></div>
+      <div class="isi_jendela">
+        <p>ether1 tersambung ke jaringan ISP yang sudah punya server DHCP. Router cukup <b>meminta IP otomatis</b>: <b>IP → DHCP Client</b>, klik <b>+</b>.</p>
+        <p class="tugasnya"><b>Tugas:</b> buat DHCP Client sampai statusnya <b>bound</b> dan router punya rute default ke internet.</p>
+        <div class="wb" style="max-width:720px">
+          <div class="bar_judul"><span class="teks_judul">DHCP Client</span><span class="tombol_bar" aria-hidden="true">x</span></div>
+          <div class="wb_alat"><button type="button" class="tombol" id="dc-tambah" aria-label="Tambah DHCP Client">+</button></div>
+          <div class="gulir"><table class="tabel_wb" aria-label="Daftar DHCP Client"><thead><tr><th>Interface</th><th>Use Peer DNS</th><th>Add Default Route</th><th>IP Address</th><th>Status</th></tr></thead><tbody id="dc-daftar"><tr class="baris_kosong"><td colspan="5">Belum ada DHCP Client.</td></tr></tbody></table></div>
+        </div>
+        <div class="wb dialog_wb" id="dc-form" hidden style="margin-top:10px">
+          <div class="bar_judul"><span class="teks_judul">New DHCP Client</span></div>
+          <div class="wb_isi">
+            <div class="baris_isian"><label for="dc-iface">Interface:</label><select id="dc-iface"><option>ether2</option><option>ether3</option><option>ether1</option></select></div>
+            <label class="centang"><input type="checkbox" id="dc-peerdns" checked> Use Peer DNS</label>
+            <div class="baris_isian"><label for="dc-route">Add Default Route:</label><select id="dc-route"><option>yes</option><option>no</option></select></div>
+            <div class="deret_tombol"><button type="button" class="tombol tebal" id="dc-ok">OK</button><button type="button" class="tombol" id="dc-batal">Cancel</button></div>
+          </div>
+        </div>
+        <div class="pesan" id="pesan_t1" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+    <section class="tahap jendela" data-tahap="2" aria-labelledby="judul_t2">
+      <div class="bar_judul"><h2 id="judul_t2">Tahap 2 - DNS</h2></div>
+      <div class="isi_jendela">
+        <p>DNS menerjemahkan nama seperti <span class="ketik">google.com</span> menjadi alamat IP. Buka <b>IP → DNS</b>.</p>
+        <p class="tugasnya"><b>Tugas:</b> isi server DNS <b>8.8.8.8</b> dan izinkan PC memakai router sebagai DNS.</p>
+        <div class="wb dialog_wb">
+          <div class="bar_judul"><span class="teks_judul">DNS Settings</span></div>
+          <div class="wb_isi">
+            <div class="baris_isian"><label for="dns-server">Servers:</label><input type="text" id="dns-server" class="ketik" autocomplete="off" spellcheck="false"></div>
+            <div class="baris_isian"><label for="dns-dyn">Dynamic Servers:</label><input type="text" id="dns-dyn" class="ketik" readonly tabindex="-1" value="10.20.30.1"></div>
+            <label class="centang"><input type="checkbox" id="dns-remote"> Allow Remote Requests</label>
+            <div class="deret_tombol"><button type="button" class="tombol tebal" id="dns-ok">OK</button></div>
+          </div>
+        </div>
+        <div class="pesan" id="pesan_t2" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+    <section class="tahap jendela" data-tahap="3" aria-labelledby="judul_t3">
+      <div class="bar_judul"><h2 id="judul_t3">Tahap 3 - NAT masquerade</h2></div>
+      <div class="isi_jendela">
+        <p>IP PC (192.168.11.2) adalah <b>IP privat</b> yang tidak dikenal di internet. <b>NAT masquerade</b> mengganti alamat pengirim dengan IP router di ether1, sehingga balasan dari internet bisa kembali.</p>
+        <p class="tugasnya"><b>Tugas:</b> buat aturan di <b>IP → Firewall → tab NAT</b> agar PC bisa ke internet.</p>
+        <div class="wb dialog_wb">
+          <div class="bar_judul"><span class="teks_judul">New NAT Rule</span></div>
+          <div class="wb_isi">
+            <div class="baris_isian"><label for="nat-chain">Chain:</label><select id="nat-chain"><option>dstnat</option><option>srcnat</option></select></div>
+            <div class="baris_isian"><label for="nat-out">Out. Interface:</label><select id="nat-out"><option value="">(kosong)</option><option>ether1</option><option>ether2</option><option>ether3</option></select></div>
+            <div class="baris_isian"><label for="nat-action">Action:</label><select id="nat-action"><option>accept</option><option>dst-nat</option><option>masquerade</option><option>redirect</option></select></div>
+            <div class="deret_tombol"><button type="button" class="tombol tebal" id="nat-ok">OK</button></div>
+          </div>
+        </div>
+        <div class="pesan" id="pesan_t3" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+    <section class="tahap jendela" data-tahap="4" aria-labelledby="judul_t4">
+      <div class="bar_judul"><h2 id="judul_t4">Tahap 4 - Uji koneksi internet</h2></div>
+      <div class="isi_jendela">
+        <p class="tugasnya"><b>Tugas:</b> jalankan keempat uji. Bandingkan ping ke <b>IP</b> (8.8.8.8) dengan ping ke <b>nama</b> (google.com).</p>
+        <div class="uji_grid">
+          <button type="button" class="tombol" data-uji="r-ip">Router → 8.8.8.8</button>
+          <button type="button" class="tombol" data-uji="r-nama">Router → google.com</button>
+          <button type="button" class="tombol" data-uji="p-ip">PC1 → 8.8.8.8</button>
+          <button type="button" class="tombol" data-uji="p-nama">PC1 → google.com</button>
+        </div>
+        <div class="layar_cmd" id="cmd-net" style="margin-top:8px" aria-live="polite">Pilih salah satu uji.</div>
+        <div class="pesan" id="pesan_t4" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+    <section class="tahap jendela" data-tahap="5" aria-labelledby="judul_t5">
+      <div class="bar_judul"><h2 id="judul_t5">Tahap 5 - Kasus gangguan di lab</h2></div>
+      <div class="isi_jendela">
+        <p class="tugasnya"><b>Tugas:</b> tiga kelompok lain melapor gangguan. Baca gejalanya, lalu pilih bagian yang perlu diperiksa.</p>
+        <div id="pg-kasus"></div>
+      </div>
+    </section>
+    <section class="tahap jendela" data-tahap="6" aria-labelledby="judul_t6">
+      <div class="bar_judul"><h2 id="judul_t6">Tahap 6 - Firewall filter</h2></div>
+      <div class="isi_jendela">
+        <p><b>Filter Rules</b> menentukan lalu lintas mana yang diizinkan (<b>accept</b>) atau diblokir (<b>drop</b>). Aturan dibaca dari atas ke bawah. <b>Chain forward</b> untuk paket yang melewati router (PC1 ke PC2); <b>chain input</b> untuk paket yang menuju router itu sendiri.</p>
+        <p class="tugasnya"><b>Tugas:</b> blokir <b>ping</b> dari jaringan PC1 ke jaringan PC2, buktikan hasilnya, lalu nonaktifkan aturan dan buktikan ping berhasil lagi.</p>
+        <div class="dua_kolom">
+          <div class="wb">
+            <div class="bar_judul"><span class="teks_judul">New Firewall Rule</span></div>
+            <div class="wb_isi">
+              <div class="baris_isian"><label for="fl-chain">Chain:</label><select id="fl-chain"><option>input</option><option>forward</option><option>output</option></select></div>
+              <div class="baris_isian"><label for="fl-src">Src. Address:</label><input type="text" id="fl-src" class="ketik" autocomplete="off" spellcheck="false"></div>
+              <div class="baris_isian"><label for="fl-dst">Dst. Address:</label><input type="text" id="fl-dst" class="ketik" autocomplete="off" spellcheck="false"></div>
+              <div class="baris_isian"><label for="fl-proto">Protocol:</label><select id="fl-proto"><option value="">(semua)</option><option>icmp</option><option>tcp</option><option>udp</option></select></div>
+              <div class="baris_isian"><label for="fl-action">Action:</label><select id="fl-action"><option>accept</option><option>drop</option></select></div>
+              <div class="deret_tombol"><button type="button" class="tombol tebal" id="fl-ok">OK</button></div>
+            </div>
+          </div>
+          <div>
+            <div class="wb">
+              <div class="bar_judul"><span class="teks_judul">Firewall - Filter Rules</span></div>
+              <div class="wb_alat"><button type="button" class="tombol" id="fl-disable" disabled>Disable (X)</button><button type="button" class="tombol" id="fl-enable" disabled>Enable</button></div>
+              <div class="gulir"><table class="tabel_wb"><thead><tr><th>#</th><th>Chain</th><th>Src. Address</th><th>Dst. Address</th><th>Proto</th><th>Action</th></tr></thead><tbody id="fl-daftar"><tr class="baris_kosong"><td colspan="6">Belum ada aturan.</td></tr></tbody></table></div>
+            </div>
+            <ol class="daftar_cek" id="fl-langkah"></ol>
+            <div class="deret_tombol"><button type="button" class="tombol" id="fl-uji1" disabled>Ping PC1 → PC2</button><button type="button" class="tombol" id="fl-uji2" disabled>Ping PC2 → PC1</button></div>
+          </div>
+        </div>
+        <div class="pesan" id="pesan_t6" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+    <section class="tahap jendela" data-tahap="7" aria-labelledby="judul_t7">
+      <div class="bar_judul"><h2 id="judul_t7">Tahap 7 - Pengaturan ini ada di menu mana?</h2></div>
+      <div class="isi_jendela">
+        <p class="tugasnya"><b>Tugas:</b> seret setiap kartu pengaturan ke jendela Winbox tempat kamu mengisinya. Di HP: ketuk kartu, lalu ketuk kotak tujuan. Keyboard: Enter pada kartu, Tab ke kotak, Enter.</p>
+        <div class="baki" id="baki-sortir" aria-label="Kartu pengaturan"></div>
+        <div class="grid_kotak" id="target-sortir"></div>
+        <div class="pesan" id="pesan_t7" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+    <p class="info_kunci" id="tahap_sisa" hidden></p>
+  </div>
+</main>
+<script src="js/sistem.js"></script>
+<script src="js/tugas3.js"></script>
+</body>
+</html>
